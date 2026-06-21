@@ -1,0 +1,52 @@
+<div class="container mt-4">
+
+  <div class="header">
+    <h2>Employee List</h2>
+
+    <button class="add-btn" routerLink="/add">
+      Add Employee
+    </button>
+  </div>
+
+  <table class="employee-table">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Pincode</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+
+        <td>{{emp.id}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.age}}</td>
+        <td>{{emp.city}}</td>
+        <td>{{emp.state}}</td>
+        <td>{{emp.pincode}}</td>
+
+        <td>
+          <button class="edit-btn"
+                  (click)="edit(emp.id)">
+            Edit
+          </button>
+
+          <button class="delete-btn"
+                  (click)="delete(emp.id)">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
